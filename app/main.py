@@ -1,4 +1,4 @@
-"""Fern & Fable Books API — the reference app for the 404 Not Found labs.
+"""Fern & Fable Books API, the reference app for the 404 Not Found labs.
 
 Routes are versioned: /v1 and /v2. v2 renames the book field
 ``author`` to ``author_name``; v1 keeps ``author``. Every v1 response

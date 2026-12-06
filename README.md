@@ -8,10 +8,10 @@ APIs and backends, learned by breaking them. One small API, eight
 labs, one real thing broken and fixed in each.
 
 The reference app is the **Fern & Fable Books API**: a FastAPI app
-serving a fictional online bookstore — 20 books, 10 customers, 15
+serving a fictional online bookstore: 20 books, 10 customers, 15
 orders. Pure Python, no Docker, runs on any laptop. Each lab breaks
-one thing about how APIs work — the 404, auth, pagination,
-validation, versioning, rate limits — and you fix it, then prove it
+one thing about how APIs work (the 404, auth, pagination,
+validation, versioning, rate limits) and you fix it, then prove it
 with a script.
 
 ## Quick start
@@ -38,11 +38,11 @@ Lab 00 walks through all of this in detail.
 
 | Lab | Title | What breaks |
 | --- | --- | --- |
-| 00-setup | Setup | — (get the API running) |
+| 00-setup | Setup | Nothing (get the API running) |
 | 01-first-endpoint | Your first endpoint | A missing book returns a bare `{"detail": ...}` instead of the error envelope |
-| 02-auth-tokens | Auth tokens | A write endpoint loses its auth check — anyone can create orders |
+| 02-auth-tokens | Auth tokens | A write endpoint loses its auth check, anyone can create orders |
 | 03-listing-pagination | Listing: filter, sort, paginate | The cursor becomes a price, so paging skips books that share one |
-| 04-validation-errors | Validation and errors | The model loses its constraints — negative prices accepted |
+| 04-validation-errors | Validation and errors | The model loses its constraints, negative prices accepted |
 | 05-versioning-breaking-change | Versioning and the breaking change | A field rename ships in place, breaking every v1 client |
 | 06-rate-limits-idempotency | Rate limits and idempotency | Retried orders duplicate, and nothing limits anyone |
 | capstone | Launch day | All five bugs at once, on launch morning |
@@ -62,15 +62,15 @@ flowchart LR
     class A,B,C,D charcoal
 ```
 
-1. **Break it** — run the lab's `break_it.py`. It changes one
+1. **Break it**: run the lab's `break_it.py`. It changes one
    small piece of the app, the way a real mistake would.
-2. **See it fail** — call the API and watch the wrong behaviour
+2. **See it fail**: call the API and watch the wrong behaviour
    with your own eyes. Every lab README shows the exact curl.
-3. **Fix it** — edit the code, following the fix-it steps.
-4. **Prove it** — run the lab's `verify.py`. All checks green
+3. **Fix it**: edit the code, following the fix-it steps.
+4. **Prove it**: run the lab's `verify.py`. All checks green
    means the lab is done.
 
-Stuck? A lab's `fix_it.py` applies the fix for you — try it by
+Stuck? A lab's `fix_it.py` applies the fix for you, try it by
 hand first. To undo every lab's break at once:
 `python labs/reset-all.py`.
 
@@ -90,7 +90,7 @@ One error envelope, everywhere:
 {"error": {"code": "not_found", "message": "Book not found"}}
 ```
 
-Reads are public. Writes need a bearer token — demo tokens
+Reads are public. Writes need a bearer token, demo tokens
 `tok-admin-001` (admin, can write) and `tok-staff-002` (staff,
 read-only). They are demo values; a real API would never hardcode
 tokens.
@@ -106,7 +106,7 @@ No. Lab 00 assumes nothing, and each lab explains the concept in
 plain language before it breaks anything. Some Python helps.
 
 **How long does a lab take?**
-About 30–45 minutes each. The capstone takes a bit longer — it is
+About 30 to 45 minutes each. The capstone takes a bit longer; it is
 five bugs at once.
 
 **What if I break something I cannot fix?**
@@ -115,7 +115,20 @@ the whole app. The seed data reloads from `data/seed.json` on every
 restart, so nothing you do is permanent.
 
 **Where do I start?**
-Lab 00, then in order. The capstone assumes Labs 01–06.
+Lab 00, then in order. The capstone assumes Labs 01 to 06.
+
+## The series
+
+This is one of six labs in the Application Platform Series. Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick any of them, start at Lab 00, and go in order inside that repo. You don't need to have done the others first.
+
+- **404 Not Found** (this repo): APIs and backends with FastAPI (versioning, pagination, rate limits)
+- [Lost in Transit](https://github.com/NetworkNerd1337/Lost-in-Transit): message queues with RabbitMQ (dead letters, retries, durability)
+- [Cache Money](https://github.com/NetworkNerd1337/Cache-Money): caching with Redis (TTLs, stampedes, stale reads)
+- [Trust No One](https://github.com/NetworkNerd1337/Trust-No-One): identity, auth and secrets with Keycloak and Vault
+- [Hack Yourself](https://github.com/NetworkNerd1337/Hack-Yourself): web app security, attacking and then patching a vulnerable shop
+- [Run It Again](https://github.com/NetworkNerd1337/Run-It-Again): configuration management with Ansible (idempotency, drift, roles)
+
+More series live on the [Learning Labs](https://ryanthomashuff.com/learning-labs/) page.
 
 ## License
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Break the API the way Lab 03 describes: pagination loses its
-stable sort, and the cursor becomes a price instead of a book id —
+stable sort, and the cursor becomes a price instead of a book id,
 so paging through the list skips books that share a price.
 
 Run from the repo root:

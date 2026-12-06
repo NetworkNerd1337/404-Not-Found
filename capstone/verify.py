@@ -17,7 +17,7 @@ Run from the repo root:
 
     python capstone/verify.py
 
-Exit code 0 means every check passed — launch day is saved.
+Exit code 0 means every check passed, launch day is saved.
 """
 
 import argparse
@@ -48,7 +48,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     resp = client.get("/health")

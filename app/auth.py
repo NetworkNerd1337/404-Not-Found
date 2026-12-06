@@ -1,7 +1,7 @@
 """Bearer-token auth for the Fern & Fable Books API.
 
 Reads are public. Writes require a token, and some writes require
-the admin role. Two demo tokens exist — they are printed in the lab
+the admin role. Two demo tokens exist, they are printed in the lab
 READMEs, and they are demo values only. Never ship an API with
 tokens hardcoded like this; a real API checks tokens against a
 database or an identity provider.

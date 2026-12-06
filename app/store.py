@@ -2,7 +2,7 @@
 
 The data lives in data/seed.json and is loaded into plain dicts at
 startup. Nothing is persisted: restart the server (or call reset())
-and the seed data is back. That is deliberate — every lab starts
+and the seed data is back. That is deliberate, every lab starts
 from the same known state, and a broken experiment never corrupts
 anything permanent.
 """

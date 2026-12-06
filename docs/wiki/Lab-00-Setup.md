@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 Get the Fern & Fable Books API running on your own machine, and
 make your first requests against it. Everything in this series runs
@@ -30,7 +30,7 @@ books, and open its auto-generated documentation in a browser.
    bash run.sh
    ```
 
-   Leave that terminal running — the API only answers while the
+   Leave that terminal running; the API only answers while the
    server is up.
 
 4. **Make your first requests**, in a second terminal:
@@ -57,7 +57,7 @@ books, and open its auto-generated documentation in a browser.
 The data lives in `data/seed.json`: 20 books, 10 customers, 15
 orders. The server loads it into memory at startup and never
 writes it back, so restarting the server always restores the same
-data. Reads are public. Writes need a bearer token — demo tokens
+data. Reads are public. Writes need a bearer token, demo tokens
 `tok-admin-001` (admin, can write) and `tok-staff-002` (staff,
 read-only). They are demo values; a real API would never hardcode
 tokens.
@@ -79,4 +79,4 @@ it fail with curl, fix it by editing the code, prove it with
 for you. To undo every lab's break at once, run
 `python labs/reset-all.py`.
 
-Next: [Lab 01 — Your first endpoint](Lab-01-First-Endpoint)
+Next: [Lab 01: Your first endpoint](Lab-01-First-Endpoint)

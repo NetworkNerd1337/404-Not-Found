@@ -14,17 +14,17 @@ http://127.0.0.1:8000
 
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
-| GET | `/` | — | API name, version, docs link |
-| GET | `/health` | — | `{"status": "ok", "version": "1.0.0"}` |
-| GET | `/v1/books` | — | List books, filtered, sorted, paginated |
-| GET | `/v1/books/{id}` | — | One book |
+| GET | `/` | none | API name, version, docs link |
+| GET | `/health` | none | `{"status": "ok", "version": "1.0.0"}` |
+| GET | `/v1/books` | none | List books, filtered, sorted, paginated |
+| GET | `/v1/books/{id}` | none | One book |
 | POST | `/v1/books` | admin | Create a book |
-| GET | `/v2/books` | — | List books, v2 shape (`author_name`) |
-| GET | `/v2/books/{id}` | — | One book, v2 shape |
-| GET | `/v1/customers` | — | List customers |
-| GET | `/v1/customers/{id}` | — | One customer |
-| GET | `/v1/orders` | — | List orders |
-| GET | `/v1/orders/{id}` | — | One order |
+| GET | `/v2/books` | none | List books, v2 shape (`author_name`) |
+| GET | `/v2/books/{id}` | none | One book, v2 shape |
+| GET | `/v1/customers` | none | List customers |
+| GET | `/v1/customers/{id}` | none | One customer |
+| GET | `/v1/orders` | none | List orders |
+| GET | `/v1/orders/{id}` | none | One order |
 | POST | `/v1/orders` | admin | Create an order |
 | POST | `/v2/orders` | admin | Create an order (v2) |
 
@@ -35,10 +35,10 @@ The list endpoints take these query parameters:
 | Parameter | Default | Meaning |
 | --- | --- | --- |
 | `sort` | `title` | Sort field: `title`, `author`, `price`, `stock`, `id` |
-| `limit` | `10` | Page size, 1–100 |
+| `limit` | `10` | Page size, 1 to 100 |
 | `offset` | `0` | Rows to skip (offset paging) |
-| `cursor` | — | Id of the last item on the previous page (cursor paging) |
-| `category` | — | Filter books by category (books only) |
+| `cursor` | none | Id of the last item on the previous page (cursor paging) |
+| `category` | none | Filter books by category (books only) |
 
 The response shape for a list:
 

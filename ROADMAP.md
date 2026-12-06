@@ -7,7 +7,7 @@ here is promised on a date.
 
 - The reference API: Fern & Fable Books on FastAPI, in-memory
   store, seed data.
-- Labs 00–06 and the capstone, each with break-it, fix-it, and
+- Labs 00 to 06 and the capstone, each with break-it, fix-it, and
   verify scripts.
 - CI drills that prove every break fails and every fix passes.
 - The wiki: one page per lab plus reference pages.

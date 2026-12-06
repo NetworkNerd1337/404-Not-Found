@@ -1,6 +1,6 @@
 """Idempotency keys (Lab 06).
 
-A client that is not sure its POST went through will retry it — a
+A client that is not sure its POST went through will retry it, a
 dropped connection looks exactly like a failed request. Without
 idempotency, the retry creates a second order. With it, the client
 sends an ``Idempotency-Key`` header, and the server remembers the
@@ -9,7 +9,7 @@ first response for that key:
 - Same key, same body: return the stored response again, with an
   ``Idempotency-Replayed: true`` header. No new order is created.
 - Same key, different body: the key is being reused for a different
-  request, which is a client bug — answer 409.
+  request, which is a client bug, answer 409.
 - No key: process the request normally. Every call creates an order.
 
 The store is in-memory and keyed by a hash of the request body, so

@@ -5,7 +5,7 @@ How this wiki is published, and how to change it.
 ## The rule
 
 The wiki is a mirror. The source of truth is `docs/wiki/` in the
-repository. Never edit pages in the wiki editor on GitHub — the
+repository. Never edit pages in the wiki editor on GitHub; the
 next push overwrites them. To change a page, edit the file in
 `docs/wiki/` and open a pull request.
 
@@ -15,7 +15,7 @@ next push overwrites them. To change a page, edit the file in
 touches `docs/wiki/`, and on manual dispatch. It clones the wiki
 repository, copies `docs/wiki/*.md` into it (deleting pages that
 no longer exist in the repo), commits, and pushes. It needs the
-`permissions: contents: write` grant at the top of the workflow —
+`permissions: contents: write` grant at the top of the workflow,
 the repo's default workflow permissions are read-only, and without
 the grant the push is denied with a 403.
 
@@ -36,6 +36,13 @@ tab and re-run the workflow.
 5. Run the tests: `tests/test_docs.py` checks that the Next chain
    is closed (every page reachable from Home, every Next target
    exists) and that every link resolves.
+
+## The sidebar and footer
+
+`_Sidebar.md` is the navigation shown on every page, and
+`_Footer.md` is the line at the bottom of every page. Neither one
+has a Next link, and neither is part of the Next chain. When you
+add a page, add it to the sidebar too.
 
 ## The Next chain
 

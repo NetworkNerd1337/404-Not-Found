@@ -62,7 +62,7 @@ def test_lab_drill(tmp_path, lab):
 
     result = run_script(verify, dest)
     assert result.returncode != 0, (
-        f"verify passed on the broken app — the break did nothing:\n{result.stdout}"
+        f"verify passed on the broken app, the break did nothing:\n{result.stdout}"
     )
 
     result = run_script(fix_it, dest)
@@ -73,7 +73,7 @@ def test_lab_drill(tmp_path, lab):
 
 
 def test_lab_00_verify(tmp_path):
-    """Lab 00 has no break — its verify just proves the setup works."""
+    """Lab 00 has no break, its verify just proves the setup works."""
     dest = copy_tree(tmp_path, "app", "data", "labs")
     result = run_script(dest / "labs" / "00-setup" / "verify.py", dest)
     assert result.returncode == 0, f"lab 00 verify failed:\n{result.stdout}"

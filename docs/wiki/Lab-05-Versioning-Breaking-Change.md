@@ -1,4 +1,4 @@
-# Lab 05 — Versioning and the breaking change
+# Lab 05: Versioning and the breaking change
 
 Every API changes. The question is whether the change breaks the
 clients that already exist. This lab is about shipping a change
@@ -9,7 +9,7 @@ without breaking anyone.
 A breaking change is any change that makes an existing client's
 requests fail or its parsing break: renaming a field, removing a
 field, changing a field's type. Renaming `author` to `author_name`
-is a breaking change — a client that reads `book["author"]` gets
+is a breaking change; a client that reads `book["author"]` gets
 nothing after the rename.
 
 The fix is versioning: the old behaviour keeps living at one URL,
@@ -26,10 +26,10 @@ Two serializers, two routes, one store. The serializers live in
 Versioning alone is not enough. Every v1 response carries three
 headers:
 
-- `Deprecation: true` — this version is deprecated.
-- `Sunset: Sat, 01 Aug 2027 00:00:00 GMT` — the date after which
+- `Deprecation: true`: this version is deprecated.
+- `Sunset: Sat, 01 Aug 2027 00:00:00 GMT`: the date after which
   v1 stops answering.
-- `Link: </v2/books>; rel="successor-version"` — where to go
+- `Link: </v2/books>; rel="successor-version"`: where to go
   instead.
 
 A client can read those headers and warn its owner, months before
@@ -63,7 +63,7 @@ serializer:
 return book_v1(book)
 ```
 
-That is the whole fix — one function call. The v1 route serves
+That is the whole fix; one function call. The v1 route serves
 the old shape again, the v2 route keeps serving the new one, and
 the deprecation middleware keeps telling v1 clients where to go.
 
@@ -78,4 +78,4 @@ v1 returns `author` and not `author_name`, and carries
 `author_name` and not `author`, with no `Deprecation` header; and
 every book in each version's list has the right field.
 
-Next: [Lab 06 — Rate limits and idempotency](Lab-06-Rate-Limits-Idempotency)
+Next: [Lab 06: Rate limits and idempotency](Lab-06-Rate-Limits-Idempotency)

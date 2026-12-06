@@ -12,7 +12,7 @@ Run Lab 00 first: `python3 -m venv .venv`, then
 Something is already listening on port 8000. Either stop it, or
 start Uvicorn on another port:
 `.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8001`
-— and use that port in your curl commands.
+and use that port in your curl commands.
 
 **"ModuleNotFoundError: No module named 'fastapi'".**
 The packages were installed into a different Python than the one
@@ -24,7 +24,7 @@ running the server. Use the venv's Python:
 **curl returns "Connection refused".**
 The server is not running, or it was started from the wrong
 directory. `run.sh` must be run from the repo root. Check the
-terminal where you started it — Uvicorn prints the address it is
+terminal where you started it. Uvicorn prints the address it is
 listening on.
 
 **Everything returns 401.**
@@ -51,7 +51,7 @@ environment with FastAPI installed. The scripts need the same
 packages as the app.
 
 **A verify script passes when the app is broken.**
-That should not happen — the drills in the test suite check that
+That should not happen; the drills in the test suite check that
 every break makes its verify fail. If it does, open an issue with
 the lab name and the verify output.
 
@@ -63,7 +63,7 @@ Run them from the repo root with the venv's Python:
 ## Still stuck
 
 Open an issue on the repo with the lab name, the command you ran,
-and the full output. Copy the output — "it didn't work" is not
+and the full output. Copy the output, "it didn't work" is not
 enough to help with.
 
 Next: [FAQ](FAQ)

@@ -1,18 +1,18 @@
-# Lab 03 — Listing: filter, sort, paginate
+# Lab 03: Listing: filter, sort, paginate
 
 A list endpoint that returns everything works fine with 20 books.
 It falls over with 20,000. This lab is about the three controls
-that make lists work at scale — and the one mistake that makes
+that make lists work at scale, and the one mistake that makes
 pages skip rows.
 
 ## The concept
 
 Three controls, three jobs:
 
-- **Filter** — `?category=Fiction` narrows the list.
-- **Sort** — `?sort=price` orders the list. An unknown sort field
+- **Filter**: `?category=Fiction` narrows the list.
+- **Sort**: `?sort=price` orders the list. An unknown sort field
   returns a 400.
-- **Paginate** — `?limit=5` takes five at a time. Two ways to ask
+- **Paginate**: `?limit=5` takes five at a time. Two ways to ask
   for the next page: **offset** (`?limit=5&offset=5`, "skip the
   first five") and **cursor** (`?limit=5&cursor=12`, "start after
   the book with id 12", returned as `next_cursor`).
@@ -20,7 +20,7 @@ Three controls, three jobs:
 Two rules make both kinds of paging correct:
 
 1. **Sort by the requested field AND by id.** The id is the
-   tiebreaker. Several books share a price — four cost 12.99 — but
+   tiebreaker. Several books share a price, four cost 12.99, but
    no two books share an id, so (price, id) order is stable.
 2. **The cursor must be an id, not a value of the sort field.** A
    price is not unique, so "everything after price 12.99" skips
@@ -46,7 +46,7 @@ curl 'http://127.0.0.1:8000/v1/books?sort=price&limit=5&cursor=12.99'
 
 The first page ends with a book costing 12.99, and the cursor it
 returns is `12.99`. The second page starts after every book
-costing 12.99 — including the two you have not seen yet. They are
+costing 12.99, including the two you have not seen yet. They are
 gone from the walk, and nothing errors: the pages look fine, they
 are just incomplete.
 
@@ -76,7 +76,7 @@ next_cursor = (
 )
 ```
 
-Restart the server and walk the list again — all 20 books, each
+Restart the server and walk the list again; all 20 books, each
 exactly once.
 
 ## Check your work
@@ -90,4 +90,4 @@ once in stable (price, id) order; an unknown sort field returns
 400; an unknown cursor returns 400; `limit=0` returns 422;
 filtering by category returns only Fiction books.
 
-Next: [Lab 04 — Validation and errors](Lab-04-Validation-Errors)
+Next: [Lab 04: Validation and errors](Lab-04-Validation-Errors)

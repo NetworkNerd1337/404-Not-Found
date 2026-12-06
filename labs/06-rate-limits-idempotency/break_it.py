@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Break the API the way Lab 06 describes: the rate limiter is
-commented out and the idempotency lookup and save are disabled —
+commented out and the idempotency lookup and save are disabled,
 so a retried POST creates a second order, and nothing stops a
 client hammering the endpoint.
 

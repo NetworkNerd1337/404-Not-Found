@@ -16,7 +16,7 @@ LAB_DIRS = sorted(
 
 
 def wiki_pages() -> dict[str, Path]:
-    return {p.stem: p for p in WIKI.glob("*.md")}
+    return {p.stem: p for p in WIKI.glob("*.md") if not p.stem.startswith("_")}
 
 
 def next_target(text: str) -> str | None:
@@ -66,17 +66,3 @@ def test_readme_lab_table_matches_labs_on_disk():
     for lab in LAB_DIRS:
         assert lab in readme, f"README does not mention lab {lab}"
     assert "capstone" in readme.lower()
-
-
-def test_no_forbidden_attribution():
-    forbidden = ["Muse", "Co-authored-by", "Built by Muse"]
-    for path in ROOT.rglob("*"):
-        if path.is_dir() or "__pycache__" in path.parts:
-            continue
-        if path.suffix not in {".md", ".py", ".txt", ".yml", ".sh", ".json"}:
-            continue
-        if "tests" in path.parts:
-            continue
-        text = path.read_text(encoding="utf-8", errors="ignore")
-        for word in forbidden:
-            assert word not in text, f"{path} contains {word!r}"

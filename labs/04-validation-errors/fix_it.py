@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Put the API back the way Lab 04 needs it: BookCreate has its
-constraints again — a title must not be empty, a price must be
+constraints again, a title must not be empty, a price must be
 above zero, stock must not be negative.
 
 Run from the repo root:

@@ -2,9 +2,9 @@
 
 Two ways to page through a list:
 
-- Offset paging: ``?limit=5&offset=10`` — simple, good for small
+- Offset paging: ``?limit=5&offset=10``, simple, good for small
   lists and for jumping to a page number.
-- Cursor paging: ``?limit=5&cursor=12`` — the cursor is the id of
+- Cursor paging: ``?limit=5&cursor=12``, the cursor is the id of
   the last item on the previous page. The next page starts right
   after it, so it cannot skip or repeat an item even if rows are
   added or removed in between.
@@ -12,7 +12,7 @@ Two ways to page through a list:
 The rule that makes both of them correct (Lab 03): sort by the
 requested field AND by id. The id is the tiebreaker. Two books can
 share a price, but no two books share an id, so the order is
-stable — the same request always returns the same page, and paging
+stable, the same request always returns the same page, and paging
 through the whole list returns every item exactly once.
 """
 

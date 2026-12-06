@@ -1,7 +1,7 @@
-# Lab 04 — Validation and errors
+# Lab 04: Validation and errors
 
 An API that accepts anything will eventually store something
-impossible — a book that costs minus five pounds, an order for
+impossible, a book that costs minus five pounds, an order for
 zero copies. This lab is about refusing bad input at the door,
 and refusing it in the same shape every time.
 
@@ -15,7 +15,7 @@ payloads pass through untouched.
 Validation is the API checking the request before it does any work:
 is every required field present, is the price a number above zero,
 is the quantity at least one? In FastAPI, the check is not code you
-write in the route — it is the Pydantic model the route declares.
+write in the route; it is the Pydantic model the route declares.
 `POST /v1/books` takes a `BookCreate`, and FastAPI validates the
 JSON against it before the route body ever runs. The constraints
 live in `app/models.py`:
@@ -28,7 +28,7 @@ title: str = Field(min_length=1)
 
 A price must be greater than zero. Stock must be zero or more. A
 title must not be empty. Break any of them and FastAPI answers 422
-— "Unprocessable Entity", the status code that means "I understood
+"Unprocessable Entity", the status code that means "I understood
 the request, but the content is invalid". And because the validation
 handler in `app/errors.py` converts it, the 422 comes back in the
 envelope, not in FastAPI's default `{"detail": [...]}` shape:
@@ -37,7 +37,7 @@ envelope, not in FastAPI's default `{"detail": [...]}` shape:
 {"error": {"code": "validation_error", "message": "body.price: Input should be greater than 0"}}
 ```
 
-The important part is not the exact message — it is that the shape
+The important part is not the exact message; it is that the shape
 is the same shape every other error uses, so a client handles all
 errors one way.
 
@@ -60,8 +60,8 @@ curl -X POST http://127.0.0.1:8000/v1/books \
 
 It returns 201. The shop now sells a book for minus five pounds
 with minus two in stock. Nothing downstream will make sense of
-that — the order total goes negative, the stock count goes more
-negative — and the bad data is already stored. Validation exists
+that (the order total goes negative, the stock count goes more
+negative) and the bad data is already stored. Validation exists
 precisely so nonsense never gets this far.
 
 ## Fix it
@@ -80,7 +80,7 @@ class BookCreate(BaseModel):
     category: str = Field(min_length=1)
 ```
 
-Restart the server and send the bad payload again — 422, in the
+Restart the server and send the bad payload again, 422, in the
 envelope. Note what you did not have to change: the route, the
 error handler, and the client all stay exactly as they were. The
 model is the single place where "what counts as a valid book" is
@@ -96,14 +96,14 @@ python labs/04-validation-errors/verify.py
 The checks: a negative price, a negative stock, an empty title,
 and a missing field all return 422 in the envelope; a good payload
 returns 201; an order line with quantity 0 returns 422 (a control
-— that model was never broken).
+that model was never broken).
 
 If you get stuck, `python labs/04-validation-errors/fix_it.py`
 applies the fix for you.
 
 ## What you learned
 
-- Validation belongs in the model, not in the route — one place,
+- Validation belongs in the model, not in the route; one place,
   enforced everywhere the model is used.
 - 422 means "understood, but invalid", and it uses the same error
   envelope as everything else.

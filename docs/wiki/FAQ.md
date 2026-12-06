@@ -9,7 +9,7 @@ No. Lab 00 assumes nothing, and each lab explains the concept in
 plain language before it breaks anything. Some Python helps.
 
 **How long does a lab take?**
-About 30–45 minutes each. The capstone takes a bit longer — it is
+About 30 to 45 minutes each. The capstone takes a bit longer; it is
 five bugs at once.
 
 **What if I break something I cannot fix?**
@@ -18,11 +18,11 @@ the whole app. The seed data reloads from `data/seed.json` on every
 restart, so nothing you do is permanent.
 
 **Where do I start?**
-Lab 00, then in order. The capstone assumes Labs 01–06.
+Lab 00, then in order. The capstone assumes Labs 01 to 06.
 
 **Why is the error always the same shape?**
 Because clients parse errors by code and shape. One envelope for
-every error — 400, 401, 403, 404, 409, 422, 429 — means a client
+every error (400, 401, 403, 404, 409, 422, 429) means a client
 handles all errors one way. See [Lab 01](Lab-01-First-Endpoint)
 and [The API](The-API).
 
@@ -34,12 +34,12 @@ an identity provider, never hardcode them. See
 
 **Why is the data in memory instead of a database?**
 It keeps the series laptop-only and makes every lab start from the
-same known state. The SQL series (SELECT * FROM Chaos) covers
-databases; this series covers the API layer on top. See
+same known state. The focus here is the API layer, not the
+database underneath it. See
 [The Data](The-Data).
 
 **Can I use the API for my own project?**
-Yes — MIT licence. But it is a teaching tool, not a product: no
+Yes. MIT licence. But it is a teaching tool, not a product: no
 real auth, no persistence, no deployment. Do not put it on the
 public internet as-is.
 

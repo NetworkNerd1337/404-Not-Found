@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 Get the Fern & Fable Books API running on your own machine, and make
 your first requests against it. Everything in this series runs on
@@ -45,7 +45,7 @@ bash run.sh
 ```
 
 You should see Uvicorn start and report that it is listening on
-`http://127.0.0.1:8000`. Leave that terminal running — the API only
+`http://127.0.0.1:8000`. Leave that terminal running; the API only
 answers while the server is up.
 
 ### 4. Make your first requests
@@ -83,14 +83,14 @@ The API serves a fictional online bookstore, Fern & Fable Books:
 The data lives in `data/seed.json`: 20 books, 10 customers, 15
 orders. The server loads it into memory at startup and never writes
 it back, so restarting the server always restores the same data.
-That is deliberate — every lab starts from a known state.
+That is deliberate, every lab starts from a known state.
 
 Reads are public. Writes need a bearer token. The demo tokens are:
 
 | Token | Role |
 | --- | --- |
-| `tok-admin-001` | admin — can write |
-| `tok-staff-002` | staff — read-only |
+| `tok-admin-001` | admin, can write |
+| `tok-staff-002` | staff, read-only |
 
 They are demo values, printed here and in the labs that need them.
 A real API would never hardcode tokens; these exist so the labs can
@@ -103,7 +103,7 @@ python labs/00-setup/verify.py
 ```
 
 All four checks should pass. If one fails, the output says which
-endpoint misbehaved — usually the server is not running, or it was
+endpoint misbehaved, usually the server is not running, or it was
 started from the wrong directory. `run.sh` must be run from the
 repo root.
 
@@ -111,15 +111,15 @@ repo root.
 
 Each lab from here on follows the same loop:
 
-1. **Break it** — run the lab's `break_it.py`. It changes one small
+1. **Break it**: run the lab's `break_it.py`. It changes one small
    piece of the app, the way a real mistake would.
-2. **See it fail** — call the API and watch the wrong behaviour
+2. **See it fail**: call the API and watch the wrong behaviour
    with your own eyes.
-3. **Fix it** — edit the code, following the fix-it steps. The
+3. **Fix it**: edit the code, following the fix-it steps. The
    README tells you exactly what to change and why.
-4. **Prove it** — run the lab's `verify.py`. All checks green means
+4. **Prove it**: run the lab's `verify.py`. All checks green means
    the lab is done.
 
-If you get stuck, a lab's `fix_it.py` applies the fix for you — but
+If you get stuck, a lab's `fix_it.py` applies the fix for you, but
 try it by hand first; the fixing is the learning. To undo every
 lab's break at once, run `python labs/reset-all.py`.

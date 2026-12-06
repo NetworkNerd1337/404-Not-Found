@@ -1,8 +1,8 @@
-# Lab 01 — Your first endpoint
+# Lab 01: Your first endpoint
 
 Build the habit every API client depends on: when a resource does
 not exist, the API says so in the same shape it uses for every
-other error. This lab is the series' namesake — a 404 that is
+other error. This lab is the series' namesake; a 404 that is
 actually useful.
 
 ## Goal
@@ -29,13 +29,13 @@ everything:
 
 The code is machine-readable (`not_found`, `unauthorized`,
 `validation_error`), the message is human-readable. Every error in
-this API — 400, 401, 403, 404, 409, 422, 429 — uses it. The
+this API (400, 401, 403, 404, 409, 422, 429) uses it. The
 handlers that enforce that live in `app/errors.py`: one for raised
 HTTP errors, one for Pydantic validation failures.
 
 In FastAPI, a route signals an error by raising `HTTPException`.
 The handler turns it into the envelope. A route that returns a
-response object directly bypasses the handler entirely — which is
+response object directly bypasses the handler entirely; which is
 exactly the bug in this lab.
 
 ## Break it
@@ -52,7 +52,7 @@ route:
 curl http://127.0.0.1:8000/v1/books/999
 ```
 
-You get a 404 — the status is right — but the body is
+You get a 404 (the status is right) but the body is
 `{"detail": "Book not found"}`. The envelope is gone. A client
 written against the envelope now sees a shape it does not
 recognise, and a client that only checks the status code would
@@ -78,7 +78,7 @@ The rule: **raise errors, don't return them.** A raised
 `HTTPException` flows through the handler in `app/errors.py`, which
 renders the envelope. A returned response skips the handler, and
 the envelope is lost. Restart the server (`run.sh` again, or stop
-and start Uvicorn) and try the request again — the body should be
+and start Uvicorn) and try the request again; the body should be
 the envelope.
 
 ## Check your work
@@ -90,7 +90,7 @@ python labs/01-first-endpoint/verify.py
 The checks: an existing book returns 200 with its title; a missing
 book returns 404 in the envelope, with no bare `detail` key; a
 non-numeric id returns 422 in the envelope; a missing order also
-uses the envelope (a control — that endpoint was never broken).
+uses the envelope (a control; that endpoint was never broken).
 
 If you get stuck, `python labs/01-first-endpoint/fix_it.py` applies
 the fix for you.
@@ -99,5 +99,5 @@ the fix for you.
 
 - A route returns a resource, or raises an `HTTPException`.
 - One error envelope, everywhere, so clients never guess.
-- Returning an error response directly bypasses the handler — raise
+- Returning an error response directly bypasses the handler, raise
   instead.

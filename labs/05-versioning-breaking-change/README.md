@@ -1,4 +1,4 @@
-# Lab 05 — Versioning and the breaking change
+# Lab 05: Versioning and the breaking change
 
 Every API changes. The question is whether the change breaks the
 clients that already exist. This lab is about shipping a change
@@ -14,7 +14,7 @@ as before, and mark v1 as deprecated so clients know to move.
 A breaking change is any change that makes an existing client's
 requests fail or its parsing break: renaming a field, removing a
 field, changing a field's type, changing what a status code means.
-Renaming `author` to `author_name` is a breaking change — a client
+Renaming `author` to `author_name` is a breaking change; a client
 that reads `book["author"]` gets nothing after the rename.
 
 The fix is versioning: the old behaviour keeps living at one URL,
@@ -27,15 +27,15 @@ and the new behaviour lives at another.
 Two serializers, two routes, one store. The serializers live in
 `app/main.py` (`book_v1` and `book_v2`) and the models in
 `app/models.py` (`Book` and `BookV2`). Nothing about the data
-changes — only the shape it is served in.
+changes, only the shape it is served in.
 
 Versioning alone is not enough. Clients need to know v1 is going
 away, and when. So every v1 response carries three headers:
 
-- `Deprecation: true` — this version is deprecated.
-- `Sunset: Sat, 01 Aug 2027 00:00:00 GMT` — the date after which
+- `Deprecation: true`: this version is deprecated.
+- `Sunset: Sat, 01 Aug 2027 00:00:00 GMT`: the date after which
   v1 stops answering.
-- `Link: </v2/books>; rel="successor-version"` — where to go
+- `Link: </v2/books>; rel="successor-version"`: where to go
   instead.
 
 A client can read those headers and warn its owner, months before
@@ -58,7 +58,7 @@ curl http://127.0.0.1:8000/v2/books/1
 
 They are identical now, and both say `author_name`. Every v1
 client that reads `author` is broken, and nothing told them it
-was coming — the rename went out with no version bump, no
+was coming, the rename went out with no version bump, no
 deprecation, no warning. This is the most common way a real API
 breaks its users: a "small" rename, shipped directly to the only
 version that exists.
@@ -78,7 +78,7 @@ Restore the v1 serializer:
 return book_v1(book)
 ```
 
-That is the whole fix — one function call. The v1 route serves
+That is the whole fix; one function call. The v1 route serves
 the old shape again, the v2 route keeps serving the new one, and
 the deprecation middleware (which was never touched) keeps telling
 v1 clients where to go. Restart the server and compare the two

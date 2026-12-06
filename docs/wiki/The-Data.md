@@ -5,12 +5,9 @@ What is in the seed file, and why it is shaped the way it is.
 ## The shop
 
 Fern & Fable Books is a fictional online bookstore. It exists so
-the labs have realistic data to work with — real titles, real
-prices, real relationships between books, customers, and orders —
-without any of it being real. Learners who did the
-SELECT * FROM Chaos series already know this shop: the SQL series
-uses the same fictional bookstore, one layer down. The API series
-is the layer on top.
+the labs have realistic data to work with (real titles, real
+prices, real relationships between books, customers, and orders)
+without any of it being real.
 
 ## The seed file
 
@@ -27,7 +24,7 @@ Crafts, Cooking, and History.
 The prices are deliberate: several books share a price. Four books
 cost 12.99, three cost 9.99, three cost 14.99, two cost 19.99, two
 cost 29.99. Those ties are what makes Lab 03's pagination bug
-possible — a cursor based on a price skips the books that share
+possible, a cursor based on a price skips the books that share
 it. If every price were unique, the bug would never show.
 
 ### Customers
@@ -40,7 +37,7 @@ Orders reference customers by id.
 Fifteen orders, each with an id, a customer id, a list of order
 lines (book id and quantity), a total, and a status (`placed`,
 `shipped`, or `delivered`). Every total is the sum of its lines at
-the books' catalogue prices — the same arithmetic the order
+the books' catalogue prices; the same arithmetic the order
 endpoint performs when it creates an order.
 
 ## The in-memory store

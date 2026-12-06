@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the API is up and the docs load. Lab 00 has no break — this
+"""Check the API is up and the docs load. Lab 00 has no break, this
 script just proves the setup worked.
 
 Run from the repo root:
@@ -33,7 +33,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     resp = client.get("/health")

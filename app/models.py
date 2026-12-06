@@ -31,7 +31,7 @@ class BookV2(BaseModel):
     """A book as v2 of the API returns it.
 
     v2 renames ``author`` to ``author_name``. Same data, new field
-    name. v1 keeps returning ``author`` — that is the whole point of
+    name. v1 keeps returning ``author``, that is the whole point of
     versioning (see Lab 05).
     """
 

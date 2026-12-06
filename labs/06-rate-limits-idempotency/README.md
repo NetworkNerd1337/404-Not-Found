@@ -1,4 +1,4 @@
-# Lab 06 — Rate limits and idempotency
+# Lab 06: Rate limits and idempotency
 
 Two things happen to every real API: clients retry requests they
 are not sure went through, and clients (or attackers) send too
@@ -14,7 +14,7 @@ creating a second one, and make the sixth rapid order return a
 
 **Idempotency** answers a simple question: if the client sends the
 same request twice, does it happen twice? For a `GET`, the answer
-is naturally no — reading changes nothing. For a `POST` that
+is naturally no, reading changes nothing. For a `POST` that
 creates an order, the answer is yes, unless the API does something
 about it. And clients *will* send it twice: a dropped connection
 looks exactly like a failed request, so a careful client retries.
@@ -30,7 +30,7 @@ Idempotency-Key: order-attempt-7f3a
 
 The server remembers the first response for that key. If the same
 key arrives again with the same body, the server returns the stored
-response — with an `Idempotency-Replayed: true` header — and creates
+response (with an `Idempotency-Replayed: true` header) and creates
 nothing. If the same key arrives with a *different* body, that is
 a client bug, and the server answers 409. If there is no key, the
 request is processed normally. The store lives in
@@ -39,8 +39,8 @@ changed body is caught even if the key is reused.
 
 **Rate limiting** answers a different question: how many requests
 is one client allowed in a window? This API allows 5 order
-creations per 60 seconds per token. The sixth gets a 429 — "Too
-Many Requests" — with a `Retry-After` header saying how many
+creations per 60 seconds per token. The sixth gets a 429, "Too
+Many Requests", with a `Retry-After` header saying how many
 seconds to wait, and the error envelope. The limiter lives in
 `app/ratelimit.py` and counts in a sliding window: old requests
 fall out of the window as time passes.
@@ -68,7 +68,7 @@ curl -X POST http://127.0.0.1:8000/v1/orders \
   -d '{"customer_id": 1, "items": [{"book_id": 1, "qty": 1}]}'
 ```
 
-Run it twice. The two responses have different order ids — the
+Run it twice. The two responses have different order ids; the
 shop just sold the same order twice. And you can run it twenty
 times in a row with no 429: nothing is limiting anyone.
 
@@ -123,7 +123,7 @@ applies the fix for you.
 
 - A retry is not a new request. An idempotency key makes the
   server treat it as the same one.
-- A replay must not count against the rate limit — check the key
+- A replay must not count against the rate limit, check the key
   first, limit second.
 - 429 is a polite refusal: it tells the client how long to wait,
   in the same envelope as every other error.

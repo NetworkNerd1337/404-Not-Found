@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the API behaves the way Lab 03 needs it to.
 
-Paging through the whole book list — by cursor and by offset —
+Paging through the whole book list, by cursor and by offset,
 must return every book exactly once, in stable (price, id) order.
 Bad sort fields and unknown cursors must fail in the envelope.
 
@@ -36,7 +36,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     def walk_cursor() -> list[dict]:
