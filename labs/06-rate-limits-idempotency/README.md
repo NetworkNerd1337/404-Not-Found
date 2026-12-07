@@ -68,7 +68,7 @@ curl -X POST http://127.0.0.1:8000/v1/orders \
   -d '{"customer_id": 1, "items": [{"book_id": 1, "qty": 1}]}'
 ```
 
-Run it twice. The two responses have different order ids; the
+Run it twice. The two responses have different order ids. The
 shop just sold the same order twice. And you can run it twenty
 times in a row with no 429: nothing is limiting anyone.
 

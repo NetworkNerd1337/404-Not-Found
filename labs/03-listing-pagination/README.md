@@ -93,7 +93,7 @@ next_cursor = (
 )
 ```
 
-Restart the server and walk the list again; all 20 books, each
+Restart the server and walk the list again, all 20 books, each
 exactly once.
 
 ## Check your work
@@ -112,7 +112,7 @@ applies the fix for you.
 
 ## What you learned
 
-- Sort by the field AND by id; the id is the tiebreaker that
+- Sort by the field AND by id. The id is the tiebreaker that
   makes the order stable.
 - A cursor must be a unique key (an id), never a value that ties
   (a price).

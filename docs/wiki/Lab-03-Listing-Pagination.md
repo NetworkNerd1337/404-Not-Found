@@ -76,7 +76,7 @@ next_cursor = (
 )
 ```
 
-Restart the server and walk the list again; all 20 books, each
+Restart the server and walk the list again, all 20 books, each
 exactly once.
 
 ## Check your work

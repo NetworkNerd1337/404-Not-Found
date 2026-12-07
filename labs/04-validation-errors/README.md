@@ -15,7 +15,7 @@ payloads pass through untouched.
 Validation is the API checking the request before it does any work:
 is every required field present, is the price a number above zero,
 is the quantity at least one? In FastAPI, the check is not code you
-write in the route; it is the Pydantic model the route declares.
+write in the route. It is the Pydantic model the route declares.
 `POST /v1/books` takes a `BookCreate`, and FastAPI validates the
 JSON against it before the route body ever runs. The constraints
 live in `app/models.py`:
@@ -37,7 +37,7 @@ envelope, not in FastAPI's default `{"detail": [...]}` shape:
 {"error": {"code": "validation_error", "message": "body.price: Input should be greater than 0"}}
 ```
 
-The important part is not the exact message; it is that the shape
+The important part is not the exact message. It is that the shape
 is the same shape every other error uses, so a client handles all
 errors one way.
 

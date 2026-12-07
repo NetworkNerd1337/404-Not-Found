@@ -42,7 +42,7 @@ curl -X POST http://127.0.0.1:8000/v1/orders \
 ```
 
 It returns 201. Anyone on the internet can now create orders.
-The route still works perfectly; that is what makes this bug
+The route still works perfectly. That is what makes this bug
 dangerous. Nothing looks broken.
 
 ## Fix it
@@ -54,7 +54,7 @@ and restore the dependency:
 def create_order(payload: OrderCreate, request: Request, current_user: dict = Depends(require_role("admin"))):
 ```
 
-The parameter is never used in the function body; its job is to
+The parameter is never used in the function body. Its job is to
 run before the body does. Restart the server and try the three
 cases: no token gives 401, the staff token gives 403, the admin
 token gives 201.

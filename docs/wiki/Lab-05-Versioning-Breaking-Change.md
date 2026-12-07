@@ -9,7 +9,7 @@ without breaking anyone.
 A breaking change is any change that makes an existing client's
 requests fail or its parsing break: renaming a field, removing a
 field, changing a field's type. Renaming `author` to `author_name`
-is a breaking change; a client that reads `book["author"]` gets
+is a breaking change. A client that reads `book["author"]` gets
 nothing after the rename.
 
 The fix is versioning: the old behaviour keeps living at one URL,
@@ -63,7 +63,7 @@ serializer:
 return book_v1(book)
 ```
 
-That is the whole fix; one function call. The v1 route serves
+That is the whole fix. One function call. The v1 route serves
 the old shape again, the v2 route keeps serving the new one, and
 the deprecation middleware keeps telling v1 clients where to go.
 

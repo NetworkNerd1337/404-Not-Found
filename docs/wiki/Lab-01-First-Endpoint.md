@@ -22,7 +22,7 @@ The handlers that enforce that live in `app/errors.py`.
 
 In FastAPI, a route signals an error by raising `HTTPException`.
 The handler turns it into the envelope. A route that returns a
-response object directly bypasses the handler entirely; which is
+response object directly bypasses the handler entirely, which is
 exactly the bug in this lab.
 
 ## Break it
@@ -53,7 +53,7 @@ raise HTTPException(status_code=404, detail="Book not found")
 ```
 
 The rule: **raise errors, don't return them.** Restart the server
-and try the request again; the body should be the envelope.
+and try the request again. The body should be the envelope.
 
 ## Check your work
 

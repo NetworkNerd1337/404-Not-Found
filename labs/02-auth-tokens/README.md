@@ -58,7 +58,7 @@ curl -X POST http://127.0.0.1:8000/v1/orders \
 ```
 
 It returns 201. Anyone on the internet can now create orders in
-the shop. The route still works perfectly; that is what makes this
+the shop. The route still works perfectly. That is what makes this
 bug dangerous. Nothing looks broken. The only sign is the missing
 check, and you have to read the route to see it.
 
@@ -77,7 +77,7 @@ Restore the dependency:
 def create_order(payload: OrderCreate, request: Request, current_user: dict = Depends(require_role("admin"))):
 ```
 
-The parameter is never used in the function body; its job is to
+The parameter is never used in the function body. Its job is to
 run before the body does. That is the whole point of a dependency:
 it guards the route, and the route does not have to think about
 auth at all. Restart the server and try the three cases:
@@ -121,5 +121,5 @@ the fix for you.
   the answer is no".
 - A dependency guarding a route is load-bearing even though the
   route body never uses it.
-- A missing auth check is invisible in normal use; the endpoint
+- A missing auth check is invisible in normal use. The endpoint
   works fine, for everyone, which is the problem.

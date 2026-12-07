@@ -35,7 +35,7 @@ HTTP errors, one for Pydantic validation failures.
 
 In FastAPI, a route signals an error by raising `HTTPException`.
 The handler turns it into the envelope. A route that returns a
-response object directly bypasses the handler entirely; which is
+response object directly bypasses the handler entirely, which is
 exactly the bug in this lab.
 
 ## Break it
@@ -78,7 +78,7 @@ The rule: **raise errors, don't return them.** A raised
 `HTTPException` flows through the handler in `app/errors.py`, which
 renders the envelope. A returned response skips the handler, and
 the envelope is lost. Restart the server (`run.sh` again, or stop
-and start Uvicorn) and try the request again; the body should be
+and start Uvicorn) and try the request again. The body should be
 the envelope.
 
 ## Check your work

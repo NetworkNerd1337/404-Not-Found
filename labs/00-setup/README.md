@@ -45,7 +45,7 @@ bash run.sh
 ```
 
 You should see Uvicorn start and report that it is listening on
-`http://127.0.0.1:8000`. Leave that terminal running; the API only
+`http://127.0.0.1:8000`. Leave that terminal running. The API only
 answers while the server is up.
 
 ### 4. Make your first requests

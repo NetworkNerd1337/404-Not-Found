@@ -31,11 +31,11 @@ at a time:
 
 | Failure | Where to look | Lab |
 | --- | --- | --- |
-| Orders with no token return 201 | `create_order` in `app/main.py`; the auth dependency is gone | 02 |
-| The cursor walk returns 17 books | `app/pagination.py`; the sort lost its tiebreaker and the cursor is a price | 03 |
-| A negative price returns 201 | `BookCreate` in `app/models.py`; the constraints are gone | 04 |
-| v1 returns `author_name` | `get_book_v1` in `app/main.py`; it serves the v2 shape | 05 |
-| The same key twice creates two orders | `_place_order` in `app/main.py`; the idempotency lookup and save are disabled | 06 |
+| Orders with no token return 201 | `create_order` in `app/main.py`: the auth dependency is gone | 02 |
+| The cursor walk returns 17 books | `app/pagination.py`: the sort lost its tiebreaker and the cursor is a price | 03 |
+| A negative price returns 201 | `BookCreate` in `app/models.py`: the constraints are gone | 04 |
+| v1 returns `author_name` | `get_book_v1` in `app/main.py`: it serves the v2 shape | 05 |
+| The same key twice creates two orders | `_place_order` in `app/main.py`: the idempotency lookup and save are disabled | 06 |
 
 Fix each one, restart the server, and re-run the verifier after
 each fix to watch the failure count fall. The verify script checks

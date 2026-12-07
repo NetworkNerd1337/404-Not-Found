@@ -5,7 +5,7 @@ How this wiki is published, and how to change it.
 ## The rule
 
 The wiki is a mirror. The source of truth is `docs/wiki/` in the
-repository. Never edit pages in the wiki editor on GitHub; the
+repository. Never edit pages in the wiki editor on GitHub. The
 next push overwrites them. To change a page, edit the file in
 `docs/wiki/` and open a pull request.
 

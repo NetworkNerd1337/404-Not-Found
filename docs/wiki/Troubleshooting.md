@@ -51,7 +51,7 @@ environment with FastAPI installed. The scripts need the same
 packages as the app.
 
 **A verify script passes when the app is broken.**
-That should not happen; the drills in the test suite check that
+That should not happen. The drills in the test suite check that
 every break makes its verify fail. If it does, open an issue with
 the lab name and the verify output.
 

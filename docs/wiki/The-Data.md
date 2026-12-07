@@ -37,7 +37,7 @@ Orders reference customers by id.
 Fifteen orders, each with an id, a customer id, a list of order
 lines (book id and quantity), a total, and a status (`placed`,
 `shipped`, or `delivered`). Every total is the sum of its lines at
-the books' catalogue prices; the same arithmetic the order
+the books' catalogue prices. The same arithmetic the order
 endpoint performs when it creates an order.
 
 ## The in-memory store
