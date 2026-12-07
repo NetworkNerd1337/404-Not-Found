@@ -39,7 +39,7 @@ database underneath it. See
 [The Data](The-Data).
 
 **Can I use the API for my own project?**
-Yes. MIT licence. But it is a teaching tool, not a product: no
+Yes. It is Apache 2.0 licensed. But it is a teaching tool, not a product: no
 real auth, no persistence, no deployment. Do not put it on the
 public internet as-is.
 

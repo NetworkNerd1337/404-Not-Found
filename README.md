@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12%2B-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.165-009688)
-![License](https://img.shields.io/badge/License-MIT-green)
+![License](https://img.shields.io/badge/License-Apache--2.0-blue)
 
 APIs and backends, learned by breaking them. One small API, eight
 labs, one real thing broken and fixed in each.
@@ -132,4 +132,4 @@ More series live on the [Learning Labs](https://ryanthomashuff.com/learning-labs
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE).
